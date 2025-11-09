@@ -1,0 +1,36 @@
+pipeline{
+    agent any
+    tools {
+        go 'Go'
+    }
+
+    environment {
+        GO111MODULE='on'
+    }
+
+    stages {
+        stage('Development') {
+            steps {
+                git 'https://github.com/AdminTurnedDevOps/go-webapp-sample.git'
+                // sh 'go test ./...'
+            
+            }
+        }
+
+        stage('Building our image') {
+            steps {
+               script {
+                app = docker.build("adminturneddevops/go-webapp-sample")
+               }
+            
+            }
+        }
+        
+        stage('Check Docker') {
+            steps {
+        bat 'docker --version'
+            }
+        }
+    }
+}
+

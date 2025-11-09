@@ -1,0 +1,17 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Dev') {
+            steps {
+                git 'https://github.com/AdminTurnedDevOps/go-webapp-sample.'
+            }
+        }
+
+               stage('UAT') {
+            steps {
+                git 'https://github.com/AdminTurnedDevOps/go-webapp-sample.'
+            }
+        }
+    }
+}

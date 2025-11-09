@@ -1,0 +1,21 @@
+pipeline{
+    agent any
+    tools {
+        go 'Go 1.17'
+    }
+
+    environment {
+        GO111MODULE='on'
+    }
+
+    stage {
+        stage('test') {
+            steps {
+                git 'https://github.com/AdminTurnedDevOps/go-webapp-sample.git'
+                sh 'go test ./...'
+            
+            }
+        }
+    }
+}
+
